@@ -1,7 +1,15 @@
+/* ================================
+   FACULTY PAGE
+================================ */
 
 .faculty-page {
   width: 100%;
+  color: #1f2937;
 }
+
+/* ================================
+   PAGE HEADING
+================================ */
 
 .faculty-heading {
   display: flex;
@@ -13,128 +21,379 @@
 
 .faculty-heading h2 {
   margin: 0 0 6px;
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
 }
 
 .faculty-heading p {
   margin: 0;
-  color: #777;
+  color: #6b7280;
+  font-size: 14px;
 }
 
 .faculty-count {
-  background: #fff;
-  border: 1px solid #ddd;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
   padding: 12px 18px;
-  border-radius: 6px;
+  border-radius: 10px;
   font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
 }
+
+/* ================================
+   CARDS
+================================ */
 
 .faculty-form-card,
 .faculty-table-card {
-  background: #fff;
-  padding: 22px;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  margin-bottom: 22px;
+  background: #ffffff;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .faculty-form-card h3,
 .faculty-table-card h3 {
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #111827;
 }
+
+.faculty-form-card > p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ================================
+   FORM GRID
+================================ */
 
 .faculty-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .faculty-form-grid input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 13px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
   font-size: 14px;
   box-sizing: border-box;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+.faculty-form-grid input:focus,
+.faculty-filters input:focus,
+.faculty-filters select:focus {
+  outline: none;
+  border-color: #b51f2b;
+  box-shadow: 0 0 0 3px rgba(181, 31, 43, 0.1);
+}
+
+/* ================================
+   BUTTONS
+================================ */
 
 .faculty-form-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .faculty-form-actions button,
 .faculty-edit,
 .faculty-delete {
-  padding: 9px 15px;
+  padding: 10px 16px;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+}
+
+.faculty-form-actions button:hover,
+.faculty-edit:hover,
+.faculty-delete:hover {
+  transform: translateY(-1px);
 }
 
 .faculty-form-actions button {
   background: #b51f2b;
-  color: white;
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(181, 31, 43, 0.15);
+}
+
+.faculty-form-actions button:hover {
+  background: #961923;
 }
 
 .faculty-form-actions button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .faculty-form-actions .faculty-cancel {
-  background: #666;
+  background: #6b7280;
+  color: white;
 }
 
+.faculty-form-actions .faculty-cancel:hover {
+  background: #4b5563;
+}
+
+/* ================================
+   EXCEL IMPORT SECTION
+================================ */
+
+.faculty-form-card input[type="file"] {
+  max-width: 100%;
+  padding: 10px;
+  background: #f9fafb;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #374151;
+}
+
+.faculty-form-card input[type="file"]::file-selector-button {
+  padding: 9px 14px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faculty-form-card input[type="file"]::file-selector-button:hover {
+  background: #d1d5db;
+}
+
+.faculty-form-card .faculty-form-actions p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   EXCEL PREVIEW
+================================ */
+
+.faculty-excel-preview {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.faculty-excel-preview h4 {
+  margin: 0 0 14px;
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.faculty-excel-preview > .faculty-count {
+  display: inline-block;
+  margin-bottom: 20px;
+  background: #ffffff;
+}
+
+.faculty-excel-preview .faculty-table-wrapper {
+  margin-top: 18px;
+}
+
+.faculty-excel-preview .faculty-table-wrapper h4 {
+  margin-bottom: 12px;
+}
+
+/* ================================
+   EXCEL VALIDATION ERRORS
+================================ */
+
+.faculty-excel-errors {
+  margin-top: 22px;
+  padding: 18px;
+  background: #fff7f7;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+}
+
+.faculty-excel-errors h4 {
+  color: #b91c1c;
+}
+
+/* ================================
+   TABLES
+================================ */
+
 .faculty-table-wrapper {
+  width: 100%;
   overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-top: 12px;
 }
 
 .faculty-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  min-width: 600px;
 }
 
 .faculty-table th,
 .faculty-table td {
-  padding: 13px;
-  border-bottom: 1px solid #eee;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
   font-size: 14px;
 }
 
 .faculty-table th {
-  background: #f6f6f6;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
+.faculty-table tbody tr {
+  transition: background 0.15s;
+}
+
+.faculty-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.faculty-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.faculty-table td {
+  color: #4b5563;
+}
+
+/* ================================
+   TABLE ACTIONS
+================================ */
+
 .faculty-edit {
-  background: #e8edf7;
-  color: #244a86;
-  margin-right: 7px;
+  background: #e8efff;
+  color: #1d4ed8;
+  margin-right: 8px;
+}
+
+.faculty-edit:hover {
+  background: #dbeafe;
 }
 
 .faculty-delete {
-  background: #fce8e8;
-  color: #b51f2b;
+  background: #fee2e2;
+  color: #b91c1c;
 }
+
+.faculty-delete:hover {
+  background: #fecaca;
+}
+
+/* ================================
+   SEARCH AND FILTERS
+================================ */
+
+.faculty-filters {
+  display: flex;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.faculty-filters input,
+.faculty-filters select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.faculty-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.faculty-filters select {
+  min-width: 200px;
+  color: #374151;
+}
+
+/* ================================
+   SUCCESS AND ERROR MESSAGES
+================================ */
 
 .faculty-success,
 .faculty-error {
-  padding: 12px;
-  margin-bottom: 15px;
-  border-radius: 5px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .faculty-success {
-  background: #e8f5e9;
-  color: #246b30;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
 }
 
 .faculty-error {
-  background: #fdeaea;
-  color: #a32121;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* ================================
+   LOADING / EMPTY STATES
+================================ */
+
+.faculty-page p {
+  line-height: 1.6;
+}
+
+.faculty-table-card > p {
+  color: #6b7280;
+  padding: 15px 0;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .faculty-form-card,
+  .faculty-table-card {
+    padding: 20px;
+  }
+
+  .faculty-table th,
+  .faculty-table td {
+    padding: 12px;
+  }
 }
 
 @media (max-width: 650px) {
@@ -143,36 +402,48 @@
     flex-direction: column;
   }
 
+  .faculty-heading h2 {
+    font-size: 22px;
+  }
+
   .faculty-form-grid {
     grid-template-columns: 1fr;
   }
-}
 
-
-.faculty-filters {
-  display: flex;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.faculty-filters input,
-.faculty-filters select {
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-.faculty-filters input {
-  flex: 1;
-}
-
-.faculty-filters select {
-  min-width: 190px;
-}
-
-@media (max-width: 600px) {
   .faculty-filters {
     flex-direction: column;
+  }
+
+  .faculty-filters select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .faculty-form-card,
+  .faculty-table-card {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .faculty-excel-preview {
+    padding: 14px;
+  }
+
+  .faculty-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .faculty-form-actions button {
+    width: 100%;
+  }
+
+  .faculty-form-card input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .faculty-count {
+    width: fit-content;
   }
 }

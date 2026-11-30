@@ -1,20 +1,25 @@
-
 import { useEffect, useState } from 'react';
 import './DutyAllocation.css';
 
 import { getExaminations } from '../services/examinationService';
+
 import {
   generateDutyAllocation,
-  getDutyAllocations
+  getDutyAllocations,
+  sendDutyEmails
 } from '../services/dutyAllocationService';
 
 function DutyAllocation() {
   const [examinations, setExaminations] = useState([]);
   const [selectedExam, setSelectedExam] = useState('');
   const [duties, setDuties] = useState([]);
+
   const [loading, setLoading] = useState(false);
+  const [emailLoading, setEmailLoading] = useState(false);
+
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [emailResult, setEmailResult] = useState(null);
 
   useEffect(() => {
     loadExaminations();
@@ -45,6 +50,7 @@ function DutyAllocation() {
     setDuties([]);
     setMessage('');
     setError('');
+    setEmailResult(null);
 
     if (examId) {
       await loadDuties(examId);
@@ -61,6 +67,7 @@ function DutyAllocation() {
       setLoading(true);
       setError('');
       setMessage('');
+      setEmailResult(null);
 
       const response = await generateDutyAllocation(selectedExam);
 
@@ -74,6 +81,42 @@ function DutyAllocation() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSendEmails = async () => {
+    if (!selectedExam) {
+      setError('Please select an examination');
+      return;
+    }
+
+    const confirmed = window.confirm(
+      'Are you sure you want to send examination duty emails to the assigned teachers?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setEmailLoading(true);
+      setError('');
+      setMessage('');
+      setEmailResult(null);
+
+      const response = await sendDutyEmails(selectedExam);
+
+      setEmailResult(response);
+      setMessage(
+        response.message || 'Duty emails processed successfully.'
+      );
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        'Unable to send duty emails'
+      );
+    } finally {
+      setEmailLoading(false);
     }
   };
 
@@ -114,12 +157,23 @@ function DutyAllocation() {
           onClick={handleGenerate}
           disabled={!selectedExam || loading}
         >
-          {loading ? 'Generating...' : 'Generate Duties Automatically'}
+          {loading
+            ? 'Generating...'
+            : 'Generate Duties Automatically'}
         </button>
       </div>
 
-      {message && <div className="duty-success">{message}</div>}
-      {error && <div className="duty-error">{error}</div>}
+      {message && (
+        <div className="duty-success">
+          {message}
+        </div>
+      )}
+
+      {error && (
+        <div className="duty-error">
+          {error}
+        </div>
+      )}
 
       {selectedExam && (
         <>
@@ -144,7 +198,9 @@ function DutyAllocation() {
             <h3>Teacher Duty Roster</h3>
 
             {duties.length === 0 ? (
-              <p>No duties generated yet. Click Generate Duties Automatically.</p>
+              <p>
+                No duties generated yet. Click Generate Duties Automatically.
+              </p>
             ) : (
               <table className="duty-table">
                 <thead>
@@ -179,6 +235,63 @@ function DutyAllocation() {
                   ))}
                 </tbody>
               </table>
+            )}
+          </div>
+
+          {/* Teacher email section */}
+          <div className="duty-email-section">
+            <h3>Teacher Notifications</h3>
+
+            <p>
+              Send individual examination duty details to assigned teachers
+              through email.
+            </p>
+
+            <button
+              className="send-duty-email-button"
+              onClick={handleSendEmails}
+              disabled={
+                !selectedExam ||
+                duties.length === 0 ||
+                assignedDuties === 0 ||
+                emailLoading
+              }
+            >
+              {emailLoading
+                ? 'Sending Emails...'
+                : '📧 Send Duty Emails to Teachers'}
+            </button>
+
+            {unassignedDuties > 0 && (
+              <p className="duty-email-warning">
+                Warning: {unassignedDuties} duty/duties are unassigned.
+                Only assigned teachers will receive emails.
+              </p>
+            )}
+
+            {emailResult && (
+              <div className="duty-email-result">
+                <h4>Email Sending Results</h4>
+
+                <p>
+                  {emailResult.message ||
+                    'Email sending process completed.'}
+                </p>
+
+                {emailResult.sent !== undefined && (
+                  <p>
+                    <strong>Successfully sent:</strong>{' '}
+                    {emailResult.sent}
+                  </p>
+                )}
+
+                {emailResult.failed !== undefined && (
+                  <p>
+                    <strong>Failed:</strong>{' '}
+                    {emailResult.failed}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </>

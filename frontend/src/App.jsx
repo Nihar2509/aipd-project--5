@@ -1,8 +1,10 @@
-
 import { useEffect, useState } from 'react';
 import './App.css';
 
 import { checkServer } from './services/healthService';
+import { getCurrentUser, logout } from './services/authService';
+
+import Login from './auth/Login';
 
 import Faculty from './components/Faculty';
 import Examinations from './components/Examinations';
@@ -12,6 +14,17 @@ import RoomAllocation from './components/RoomAllocation';
 import DutyAllocation from './components/DutyAllocation';
 
 function App() {
+  const [user, setUser] = useState(() => {
+    const token = localStorage.getItem('token');
+    const savedUser = getCurrentUser();
+
+    if (token && savedUser && savedUser.role === 'admin') {
+      return savedUser;
+    }
+
+    return null;
+  });
+
   const [activePage, setActivePage] = useState('Dashboard');
   const [serverStatus, setServerStatus] = useState('Checking...');
   const [serverError, setServerError] = useState('');
@@ -38,6 +51,24 @@ function App() {
         setServerError('Backend server is not responding.');
       });
   }, []);
+
+  // Handle successful login
+  const handleLogin = (loggedInUser) => {
+    setUser(loggedInUser);
+    setActivePage('Dashboard');
+  };
+
+  // Handle logout
+  const handleLogout = () => {
+    logout();
+    setUser(null);
+    setActivePage('Dashboard');
+  };
+
+  // Show login if Admin is not authenticated
+  if (!user) {
+    return <Login onLogin={handleLogin} />;
+  }
 
   const renderPage = () => {
     if (activePage === 'Dashboard') {
@@ -162,7 +193,18 @@ function App() {
 
           <div className="admin-info">
             <div className="admin-avatar">A</div>
-            <span>Administrator</span>
+
+            <div className="admin-details">
+              <span>Admin</span>
+            </div>
+
+
+            <button
+              className="logout-button"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
           </div>
         </header>
 
